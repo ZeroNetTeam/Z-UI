@@ -62,12 +62,16 @@ export interface NodeStatus {
   core_version: string;
   inbounds: string[];
   active_sessions: number;
+  /** Why the core is in this state, when the node reports one. */
+  reason?: string | null;
 }
 
 export interface Health {
   product: string;
   version: string;
   core: NodeStatus;
+  /** Why the panel is in this state, when it reports one. */
+  reason?: string | null;
 }
 
 export interface RoleRef {

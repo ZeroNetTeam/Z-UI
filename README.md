@@ -212,4 +212,4 @@ make lint    # rustfmt, clippy, TypeScript
 
 GPL-3.0-or-later (see `LICENSE`). Some dashboard files are adapted from
 PasarGuard and keep its AGPL-3.0 terms; [NOTICE.md](NOTICE.md) says which
-and what that means. zray-core itself is MIT.
+and what that means. zray-core itself is under the GNU GPL v3 (see its `LICENSE`).

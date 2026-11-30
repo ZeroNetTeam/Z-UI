@@ -73,7 +73,15 @@ function useSettled<T>(value: T, ms = 300): T {
 
 export function useUserCounts() {
   const allowed = useCan("users.read");
-  return useQuery({ queryKey: ["users", "counts"], queryFn: () => api<UserCounts>("users/counts"), refetchInterval: 10_000, enabled: allowed });
+  // Counts walk every user; a cache window keeps page switches from asking
+  // again while the ten-second poll still keeps the numbers current.
+  return useQuery({
+    queryKey: ["users", "counts"],
+    queryFn: () => api<UserCounts>("users/counts"),
+    staleTime: 30_000,
+    refetchInterval: 10_000,
+    enabled: allowed,
+  });
 }
 
 export function UsersPage() {
@@ -114,6 +122,7 @@ export function UsersPage() {
     queryKey: ["users", "list", params.toString()],
     queryFn: () => api<UserPage>(`users?${params}`),
     placeholderData: keepPreviousData,
+    staleTime: 10_000,
     refetchInterval: 10_000,
   });
 

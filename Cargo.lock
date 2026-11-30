@@ -4328,7 +4328,6 @@ dependencies = [
  "libc",
  "rand 0.8.8",
  "tokio",
- "tracing",
  "zero-core",
 ]
 
