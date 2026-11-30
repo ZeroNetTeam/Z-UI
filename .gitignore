@@ -13,3 +13,6 @@ node_modules/
 # Benchmark scratch: only results/latest.json is kept
 bench/__pycache__/
 bench/results/2*.json
+
+# Throwaway build cache root; never part of the tree.
+tmpdisk/
